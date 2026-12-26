@@ -12,9 +12,11 @@ export default function BlogIndex(){
       <label className="search">Search<input type="search" inputMode="search" autoComplete="off" value={q} onChange={e=>setQ(e.target.value)} placeholder="Search notes…"/></label>
     </div>
     {list.length===0 ? <p>No notes match that yet. Try another category — or ask us the question directly on a call.</p> :
-    <div className="grid3">{list.map(p=><article key={p.slug} className="card post-card">
-      <p className="eyebrow">{p.category} · {p.read}{p.status==="Scheduled"?" · Scheduled — coming soon":""}</p><h3><Link href={`/blog/${p.slug}`}>{p.title}</Link></h3>
-      <p>{p.excerpt}</p><p className="hint">{p.status==="Scheduled"?`Scheduled · ${p.date} · Previewable in this concept`:p.date}</p><Link className="text-link" href={`/blog/${p.slug}`}>Read the note →</Link>
-    </article>)}</div>}
+    <div className="grid3 blog-grid">{list.map(p=><Link key={p.slug} href={`/blog/${p.slug}`} className={`card post-card${p.status==="Scheduled"?" scheduled":""}`}>
+      {p.status==="Scheduled" && <span className="sched-badge">Scheduled · {p.date}</span>}
+      <p className="p-meta"><span>{p.category}</span><span aria-hidden>·</span><span>{p.date}</span><span aria-hidden>·</span><span>{p.read} read</span></p>
+      <h3>{p.title}</h3><p className="post-excerpt">{p.excerpt}</p>
+      <span className="card-go">{p.status==="Scheduled"?"Preview the note":"Read the note"} <span aria-hidden>→</span></span>
+    </Link>)}</div>}
   </>);
 }
