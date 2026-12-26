@@ -4,7 +4,7 @@ import {DarkCta,Reveal} from "@/components/ui";
 export const metadata={title:"Industries"};
 export default function Page(){return(<div className="industries-page">
 <section className="events-hero"><div className="wrap">
-<nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden>/</span><span aria-current="page">Industries</span></nav>
+<nav className="breadcrumbs industry-crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden>/</span><span aria-current="page">Industries</span></nav>
 <p className="eyebrow events-eyebrow">Industries</p>
 <h1>We start with your obligations, <em>not our service list.</em></h1>
 <p className="events-lede">Health, research, and regulated teams share one thing: data that carries obligations. Wavelette builds in your cloud, documents as it goes, and hands over evidence your reviewers can sign.</p>
@@ -21,4 +21,4 @@ export default function Page(){return(<div className="industries-page">
 </Link></Reveal>)}
 </div>
 </div></section>
-<DarkCta/></div>);}
+<DarkCta title="Ready when the reviewers are. Before they ask."/></div>);}
