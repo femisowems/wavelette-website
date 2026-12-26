@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+.env*.local
+.env
+*.log
+.DS_Store
+.vercel
+next-env.d.ts
+*.tsbuildinfo
+
+# Logo PNG masters kept locally; SVG wrappers are committed
+public/*.png

@@ -1,0 +1,39 @@
+"use client";
+import { useEffect, useRef, useState, ReactNode } from "react";
+export function Reveal({children,delay=0}:{children:ReactNode;delay?:number}){
+  const ref=useRef<HTMLDivElement>(null); const [on,setOn]=useState(false);
+  useEffect(()=>{ const el=ref.current; if(!el) return;
+    if(matchMedia("(prefers-reduced-motion: reduce)").matches){setOn(true);return;}
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){setOn(true);io.disconnect();}}),{threshold:.12});
+    io.observe(el); return ()=>io.disconnect(); },[]);
+  return <div ref={ref} className={`reveal${on?" on":""}`} style={{transitionDelay:`${delay}ms`}}>{children}</div>;
+}
+export function CountUp({to,suffix=""}:{to:number;suffix?:string}){
+  const ref=useRef<HTMLSpanElement>(null); const [v,setV]=useState(0);
+  useEffect(()=>{ const el=ref.current; if(!el) return;
+    if(matchMedia("(prefers-reduced-motion: reduce)").matches){setV(to);return;}
+    const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ io.disconnect();
+      const t0=performance.now(); const tick=(t:number)=>{ const p=Math.min(1,(t-t0)/1200); setV(Math.round(to*(1-Math.pow(1-p,3)))); if(p<1) requestAnimationFrame(tick); }; requestAnimationFrame(tick);
+    }}),{threshold:.4}); io.observe(el); return ()=>io.disconnect(); },[to]);
+  return <span ref={ref}>{v.toLocaleString("en-US")}{suffix}</span>;
+}
+export function FaqList({items}:{items:{q:string;a:string;group?:string}[]}){
+  const [open,setOpen]=useState<number|null>(0);
+  return <div className="faq">{items.map((f,i)=>(
+    <div key={i} className={`faq-item${open===i?" open":""}`}>
+      <button aria-expanded={open===i} onClick={()=>setOpen(open===i?null:i)}><span>{f.q}</span><span className="faq-icon" aria-hidden>{open===i?"×":"+"}</span></button>
+      <div className="faq-body" hidden={open!==i}><p>{f.a}</p></div>
+    </div>))}</div>;
+}
+export function StickyCta(){
+  const [show,setShow]=useState(false);
+  useEffect(()=>{ const f=()=>setShow(scrollY>640); f(); addEventListener("scroll",f,{passive:true}); return ()=>removeEventListener("scroll",f); },[]);
+  return show ? <a href="/contact" className="sticky-cta">Book a call →</a> : null;
+}
+export function PipelineStrip(){
+  return (<svg className="pipeline" viewBox="0 0 1200 90" role="img" aria-label="Animated pipeline diagram: ingest, transform, store, serve, observe" preserveAspectRatio="none">
+    <path d="M0,45 C200,10 350,80 600,45 S1000,10 1200,45" className="pipe-line"/>
+    <path d="M0,45 C200,10 350,80 600,45 S1000,10 1200,45" className="pipe-flow"/>
+    {[80,330,600,870,1120].map((x,i)=><g key={i}><circle cx={x} cy={i%2?58:34} r="7" className="pipe-node"/><text x={x} y={i%2?84:16} textAnchor="middle" className="pipe-label">{["Ingest","Transform","Store","Serve","Observe"][i]}</text></g>)}
+  </svg>);
+}

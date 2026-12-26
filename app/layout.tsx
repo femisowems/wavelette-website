@@ -1,0 +1,22 @@
+import type { Metadata } from "next";
+import { Fraunces, Public_Sans } from "next/font/google";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import { StickyCta } from "@/components/ui";
+import "./globals.css";
+const serif = Fraunces({ subsets:["latin"], variable:"--font-serif", display:"swap" });
+const sans = Public_Sans({ subsets:["latin"], variable:"--font-sans", display:"swap" });
+export const metadata: Metadata = {
+  title: { default:"Wavelette — Cloud consultancy for health, research & regulated teams", template:"%s · Wavelette" },
+  description:"Serious infrastructure, plain English. Cloud architecture, data pipelines, FinOps, reliability and AI integrations — documented to defend. Concept by StarterDev.",
+  robots:{ index:false, follow:false },
+  openGraph:{ title:"Wavelette — Serious infrastructure, plain English.", description:"Cloud consultancy concept by StarterDev — not the live site.", type:"website", images:["/wavelette-logo.svg"] },
+  twitter:{ card:"summary_large_image", title:"Wavelette", description:"Serious infrastructure, plain English. Concept by StarterDev." },
+  icons:{ icon:"/favicon.svg", apple:"/favicon.svg" },
+};
+export default function RootLayout({children}:{children:React.ReactNode}){
+  return (<html lang="en" className={`${serif.variable} ${sans.variable}`}><body id="top">
+    <a className="skip" href="#main">Skip to content</a>
+    <Header/><main id="main">{children}</main><Footer/><StickyCta/>
+  </body></html>);
+}

@@ -1,0 +1,70 @@
+"use client";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { services, industries, posts } from "@/lib/data";
+
+type Item={label:string;href:string;desc:string};
+const menus: Record<string,{items:Item[];overview:[string,string];featureTitle:React.ReactNode;featureText:string}> = {
+  Services:{items:[
+      {label:"Cloud Architecture",href:"/services/cloud-architecture",desc:"Accounts, networks & data boundaries drawn for the audit you’ll face."},
+      {label:"Data Pipelines",href:"/services/data-pipelines",desc:"Versioned, scheduled, observable — results you can re-derive."},
+      {label:"FinOps & Cost",href:"/services/finops-cost",desc:"Tagged spend, budgets, and a bill finance can actually read."},
+      {label:"AI & Agentic",href:"/services/ai-agentic",desc:"Data boundaries first, then pilots that survive review."},
+      {label:"DevOps, Reliability & Migration",href:"/services",desc:"Deploys without the Friday-night ritual; phased, reversible moves."},
+      {label:"Security & Platform Leadership",href:"/services",desc:"Evidence packs and fractional senior leadership."}],
+    overview:["All nine disciplines →","/services"],
+    featureTitle:<>The Review, <em>from $1,500*</em></>,
+    featureText:"A read-only audit of architecture, cost, and reliability — written findings, ranked. Credited toward any build that follows."},
+  Industries:{items:industries.map(i=>({label:i.name,href:`/industries/${i.slug}`,desc:i.short})),
+    overview:["All industries →","/industries"],
+    featureTitle:<>Documented <em>to defend.</em></>,
+    featureText:"Every design decision recorded as it’s made — so reviewers, finance, and your own engineers can all sign the same page."},
+  Insights:{items:[
+      {label:"Blog — Notes from the field",href:"/blog",desc:"Short, specific notes for the person defending the decision."},
+      {label:"Upcoming shows & events",href:"/events",desc:"Talks, panels & community sessions — sample listings."},
+      {label:"FAQ",href:"/faq",desc:"Straight answers, before the call."}],
+    overview:["Blog — Notes from the field →","/blog"],
+    featureTitle:<>“HIPAA certified” <em>is not a thing.</em></>,
+    featureText:"The five questions that separate HIPAA-aligned architecture from marketing copy."},
+};
+const order:[string,string|null][]=[["Services",null],["Industries",null],["Work","/work"],["Insights",null],["Events","/events"],["About","/about"]];
+export default function Header(){
+  const [open,setOpen]=useState<string|null>(null);
+  const [mobile,setMobile]=useState(false);
+  const [scrolled,setScrolled]=useState(false);
+  const pathname=usePathname();
+  useEffect(()=>{ const f=()=>setScrolled(window.scrollY>24); f(); addEventListener("scroll",f,{passive:true}); return ()=>removeEventListener("scroll",f); },[]);
+  useEffect(()=>{ setOpen(null); setMobile(false); },[pathname]);
+  useEffect(()=>{ const f=(e:KeyboardEvent)=>{ if(e.key==="Escape"){setOpen(null);setMobile(false);} }; addEventListener("keydown",f); return ()=>removeEventListener("keydown",f); },[]);
+  const isActive=(label:string,href:string|null)=> href?pathname===href:(label==="Insights"?pathname.startsWith("/blog"):pathname.startsWith("/"+label.toLowerCase()));
+  return (<header className={`site-header${scrolled?" scrolled":""}`}>
+    <div className="header-inner">
+      <Link href="/" className="logo-link" aria-label="Wavelette home"><img src="/wavelette-logo.svg" alt="Wavelette" width={190} height={45}/></Link>
+      <nav className="main-nav" aria-label="Primary">
+        {order.map(([label,href])=> href
+          ? <Link key={label} href={href} className={`nav-plain${isActive(label,href)?" active":""}`}>{label}</Link>
+          : (<div key={label} className="nav-item" onMouseEnter={()=>setOpen(label)} onMouseLeave={()=>setOpen(null)}>
+            <button aria-expanded={open===label} aria-haspopup="true" onClick={()=>setOpen(open===label?null:label)}
+              className={`${isActive(label,null)?"active":""}${open===label?" open":""}`}>{label} <span aria-hidden className="caret">▾</span></button>
+            {open===label && <div className="mega" role="menu">
+              <div><p className="mega-heading">{label}</p><div className="mega-links">{menus[label].items.map(m=><Link key={m.href} href={m.href} role="menuitem"><strong>{m.label}</strong><span>{m.desc}</span></Link>)}
+                <Link className="mega-overview" href={menus[label].overview[1]} role="menuitem">{menus[label].overview[0]}</Link></div></div>
+              <div className="mega-feature"><p className="eyebrow">{label==="Services"?"Start here · Sample":label==="Industries"?"The standard":"Featured note"}</p><h3>{menus[label].featureTitle}</h3><p>{menus[label].featureText}</p><Link className="btn btn-mint" href={label==="Services"?"/engagements":label==="Industries"?"/process":"/blog/hipaa-certified-is-not-a-thing"}>{label==="Services"?"See engagements →":label==="Industries"?"How we work →":"Read the note →"}</Link></div>
+            </div>}
+          </div>))}
+      </nav>
+      <Link href="/contact" className="btn btn-dark header-cta">Book a call <span aria-hidden>→</span></Link>
+      <button className="burger" aria-expanded={mobile} aria-label="Menu" onClick={()=>setMobile(!mobile)}>{mobile?"✕":"☰"}</button>
+    </div>
+    {mobile && <nav className="mobile-nav" aria-label="Mobile">
+      {order.map(([label,href])=> href
+        ? <Link key={label} href={href} className="mobile-plain">{label}</Link>
+        : <details key={label}><summary>{label}</summary>{menus[label].items.map(m=><Link key={m.href} href={m.href}>{m.label}</Link>)}
+            <Link href={menus[label].overview[1]}>{menus[label].overview[0]}</Link></details>)}
+      <Link href="/process" className="mobile-plain">Process</Link>
+      <Link href="/engagements" className="mobile-plain">Engagements</Link>
+      <Link href="/contact" className="btn btn-dark">Book a call →</Link>
+    </nav>}
+  </header>);
+}
