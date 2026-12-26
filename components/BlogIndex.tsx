@@ -13,8 +13,8 @@ export default function BlogIndex(){
     </div>
     {list.length===0 ? <p>No notes match that yet. Try another category — or ask us the question directly on a call.</p> :
     <div className="grid3">{list.map(p=><article key={p.slug} className="card post-card">
-      <p className="eyebrow">{p.category} · {p.read}</p><h3><Link href={`/blog/${p.slug}`}>{p.title}</Link></h3>
-      <p>{p.excerpt}</p><p className="hint">{p.date}</p><Link className="text-link" href={`/blog/${p.slug}`}>Read the note →</Link>
+      <p className="eyebrow">{p.category} · {p.read}{p.status==="Scheduled"?" · Scheduled — coming soon":""}</p><h3><Link href={`/blog/${p.slug}`}>{p.title}</Link></h3>
+      <p>{p.excerpt}</p><p className="hint">{p.status==="Scheduled"?`Scheduled · ${p.date} · Previewable in this concept`:p.date}</p><Link className="text-link" href={`/blog/${p.slug}`}>Read the note →</Link>
     </article>)}</div>}
   </>);
 }

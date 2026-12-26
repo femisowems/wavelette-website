@@ -25,7 +25,7 @@ npm start
 
 ## Deploy
 
-Live concept: https://wavelette-website.vercel.app — deployed on Vercel (production branch `main`). Private repository: `femisowems/wavelette-website`. No environment variables or secrets are required. Before any real launch: confirm pricing, bio/credentials, contact email, LinkedIn and Calendly links, event listings, and legal pages; remove `noindex` (metadata in `app/layout.tsx`, `app/robots.ts`, and the `X-Robots-Tag` header in `next.config.ts`); wire the form and Calendly embed to real accounts; add analytics only with consent handling.
+Live concept: https://wavelette-website.vercel.app — deployed on Vercel (production branch `main`). Private repository: `femisowems/wavelette-website`. No environment variables or secrets are required. Before any real launch: confirm pricing, bio/credentials, contact email and Calendly link (LinkedIn: https://www.linkedin.com/company/wavelette/), event listings, and legal pages; remove `noindex` (metadata in `app/layout.tsx`, `app/robots.ts`, and the `X-Robots-Tag` header in `next.config.ts`); wire the form and Calendly embed to real accounts; add analytics only with consent handling.
 
 ## Brand assets
 

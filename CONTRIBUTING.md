@@ -40,7 +40,7 @@ https://wavelette-website.vercel.app (marked `noindex`).
 ## Ground rules
 
 - **Honesty over magic.** Sample pricing, anonymised work formats, sample
-  blog/events, and placeholder contacts (hello@wavelette.io, LinkedIn,
+  blog/events, and placeholder contacts (hello@wavelette.io,
   Calendly) stay labelled. Never invent clients, metrics, testimonials, or
   credentials. Compliance language is HIPAA-aligned / BAA-covered only —
   there is no official "HIPAA certification".

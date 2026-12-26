@@ -6,7 +6,7 @@ export default async function Page({params}:{params:Promise<{slug:string}>}){
  const related=posts.filter(x=>x.slug!==slug).slice(0,3);
  return(<>
  <section className="page-hero"><div className="wrap"><nav className="breadcrumbs"><Link href="/">Home</Link> / <Link href="/blog">Insights</Link> / {p.category}</nav>
- <p className="eyebrow">{p.category} · {p.read} · {p.date}</p><h1 style={{maxWidth:"18em"}}>{p.title}</h1>
+ <p className="eyebrow">{p.category} · {p.read} · {p.date}{p.status==="Scheduled"?" · Scheduled — coming soon (preview)":""}</p><h1 style={{maxWidth:"18em"}}>{p.title}</h1>
  <p className="lede">{p.excerpt}</p><p className="author-row"><span className="avatar" aria-hidden>MF</span><span><strong>Marissa Fisher</strong><br/>Founder &amp; Cloud Architect, Wavelette · Sample article for this concept</span></p></div></section>
  <section className="section"><div className="wrap"><div className="grid2" style={{gridTemplateColumns:"1fr 2fr",alignItems:"start"}}>
  <aside className="toc"><h3>On this page</h3><ol>{p.headings.map((h,i)=><li key={h}><a href={`#s${i}`}>{h}</a></li>)}</ol></aside>

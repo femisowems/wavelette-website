@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { services, industries, posts } from "@/lib/data";
 
@@ -34,9 +34,16 @@ export default function Header(){
   const [mobile,setMobile]=useState(false);
   const [scrolled,setScrolled]=useState(false);
   const pathname=usePathname();
+  const closeTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
+  const cancelClose=()=>{ if(closeTimer.current){clearTimeout(closeTimer.current); closeTimer.current=null;} };
+  const scheduleClose=()=>{ cancelClose(); closeTimer.current=setTimeout(()=>setOpen(null),320); };
+  const openMenu=(label:string)=>{ cancelClose(); setOpen(label); };
   useEffect(()=>{ const f=()=>setScrolled(window.scrollY>24); f(); addEventListener("scroll",f,{passive:true}); return ()=>removeEventListener("scroll",f); },[]);
   useEffect(()=>{ setOpen(null); setMobile(false); },[pathname]);
   useEffect(()=>{ const f=(e:KeyboardEvent)=>{ if(e.key==="Escape"){setOpen(null);setMobile(false);} }; addEventListener("keydown",f); return ()=>removeEventListener("keydown",f); },[]);
+  useEffect(()=>{ const f=(e:MouseEvent)=>{ const t=e.target as HTMLElement; if(!t.closest(".site-header")) setOpen(null); };
+    document.addEventListener("mousedown",f); return ()=>document.removeEventListener("mousedown",f); },[]);
+  useEffect(()=>()=>cancelClose(),[]);
   const isActive=(label:string,href:string|null)=> href?pathname===href:(label==="Insights"?pathname.startsWith("/blog"):pathname.startsWith("/"+label.toLowerCase()));
   return (<header className={`site-header${scrolled?" scrolled":""}`}>
     <div className="header-inner">
@@ -44,10 +51,10 @@ export default function Header(){
       <nav className="main-nav" aria-label="Primary">
         {order.map(([label,href])=> href
           ? <Link key={label} href={href} className={`nav-plain${isActive(label,href)?" active":""}`}>{label}</Link>
-          : (<div key={label} className="nav-item" onMouseEnter={()=>setOpen(label)} onMouseLeave={()=>setOpen(null)}>
-            <button aria-expanded={open===label} aria-haspopup="true" onClick={()=>setOpen(open===label?null:label)}
+          : (<div key={label} className="nav-item" onMouseEnter={()=>openMenu(label)} onMouseLeave={scheduleClose} onFocus={()=>openMenu(label)} onBlur={scheduleClose}>
+            <button aria-expanded={open===label} aria-haspopup="true" onClick={()=>{cancelClose(); setOpen(open===label?null:label);}}
               className={`${isActive(label,null)?"active":""}${open===label?" open":""}`}>{label} <span aria-hidden className="caret">▾</span></button>
-            {open===label && <div className="mega" role="menu">
+            {open===label && <div className="mega" role="menu" onMouseEnter={cancelClose} onMouseLeave={scheduleClose}>
               <div><p className="mega-heading">{label}</p><div className="mega-links">{menus[label].items.map(m=><Link key={m.href} href={m.href} role="menuitem"><strong>{m.label}</strong><span>{m.desc}</span></Link>)}
                 <Link className="mega-overview" href={menus[label].overview[1]} role="menuitem">{menus[label].overview[0]}</Link></div></div>
               <div className="mega-feature"><p className="eyebrow">{label==="Services"?"Start here · Sample":label==="Industries"?"The standard":"Featured note"}</p><h3>{menus[label].featureTitle}</h3><p>{menus[label].featureText}</p><Link className="btn btn-mint" href={label==="Services"?"/engagements":label==="Industries"?"/process":"/blog/hipaa-certified-is-not-a-thing"}>{label==="Services"?"See engagements →":label==="Industries"?"How we work →":"Read the note →"}</Link></div>

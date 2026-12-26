@@ -302,3 +302,31 @@ input:focus,textarea:focus,select:focus{outline:3px solid rgba(21,237,163,.55);b
 @media(max-width:900px){.pipeline-panel{grid-template-columns:1fr}.manifesto-cols{grid-template-columns:1fr}.insight-row{grid-template-columns:44px 1fr 48px}}
 
 .footer-bar{padding-bottom:12px}
+/* Mega menu hover bridge: invisible area spanning nav->panel gap */
+.mega::before{content:"";position:absolute;left:0;right:0;top:-26px;height:26px}
+.nav-item{padding-bottom:14px;margin-bottom:-14px}
+.mega{width:min(1180px,calc(100vw - 48px));grid-template-columns:2fr 1fr;padding:30px 34px;gap:36px}
+.mega-links{gap:10px 28px}
+.mega-links a{padding:14px 16px}
+/* Pricing B: editorial list */
+.pricing-list-wrap{position:relative;margin-top:10px}
+.pricing-dashes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.55}
+.pricing-dashes path{fill:none;stroke:#9fdcc4;stroke-width:2.5;stroke-dasharray:9 13;animation:flow 2.2s linear infinite}
+.pricing-list{position:relative;border-top:1.5px solid var(--line)}
+.price-row{display:grid;grid-template-columns:1.6fr .7fr;gap:36px;padding:34px 10px;border-bottom:1.5px solid var(--line);align-items:center}
+.price-row h3{font-size:2.1rem;margin:.1em 0 .3em}
+.price-row.featured{background:linear-gradient(90deg,rgba(21,237,163,.14),transparent 65%);border-radius:18px;padding-inline:22px}
+.price-row-side{text-align:right}
+.price-row-side .price{font-family:var(--font-serif);font-size:2.3rem;color:#0b6b4f;margin-bottom:16px}
+.price-row.featured .price{color:var(--teal)}
+.price-row-side .btn{border-radius:14px}
+.check-list.inline{display:flex;flex-wrap:wrap;gap:6px 26px;margin:14px 0 0}
+.check-list.inline li{margin:4px 0}
+@media(max-width:760px){.price-row{grid-template-columns:1fr;gap:16px}.price-row-side{text-align:left}}
+@media(prefers-reduced-motion:reduce){.pricing-dashes path{animation:none}}
+@media(min-width:981px){
+  .booking-grid{align-items:stretch}
+  .qualify,.calendly{display:flex;flex-direction:column;height:100%}
+  .qualify>.btn,.qualify>.form-ok{margin-top:auto;align-self:flex-start}
+  .calendly>.btn,.calendly>.form-ok{margin-top:auto;align-self:flex-start}
+}

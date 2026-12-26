@@ -60,7 +60,7 @@ export default function Footer(){
       </nav>
       <p className="footer-contact centred">
         <span>hello@wavelette.io <small>(placeholder)</small></span>
-        <span>LinkedIn <small>(placeholder)</small></span>
+        <a href="https://www.linkedin.com/company/wavelette/" target="_blank" rel="noreferrer">LinkedIn</a>
         <span>Calendly <small>(to confirm)</small></span>
       </p>
     </div>
