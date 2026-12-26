@@ -932,3 +932,29 @@ body:has(.about-page){background:var(--paper)}
   .footer-legal{gap:10px 26px}
 }
 .footer-bar .back-top{white-space:nowrap;padding-inline:24px}
+
+/* ===== Industries overview + Process (exact mockup) ===== */
+.industries-overview-page,.process-page{background:#f7f2e9}
+.mockup-main{padding:56px 0 100px}
+.industry-card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.industry-card-grid .reveal{display:flex}
+.industry-overview-card{display:grid;gap:14px;align-content:start;width:100%;height:100%;background:#fffdf8;border:1px solid #e6dbc6;border-radius:10px;padding:28px;text-decoration:none;box-shadow:0 2px 0 #e6dbc6;transition:transform .3s,box-shadow .3s,border-color .3s}
+.industry-overview-card:hover{transform:translateY(-4px);box-shadow:0 24px 60px -18px rgba(7,59,45,.3);border-color:rgba(11,77,58,.45)}
+.industry-overview-card strong{font-family:var(--font-serif),Georgia,serif;font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.12;color:#10201e}
+.industry-overview-card>span:not(.industry-other-pill){color:#43534f;line-height:1.62}
+.industry-overview-card em{font-style:normal;font-weight:800;color:#0b4d3a;margin-top:auto}
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.process-steps .reveal{display:flex}
+.process-step{display:flex;flex-direction:column;width:100%;border-top:3px solid #14302c;padding-top:22px}
+.process-step-num{font-family:var(--font-serif),Georgia,serif;font-size:46px;font-weight:600;line-height:1;color:#0b4d3a}
+.process-step h2{font-size:24px;letter-spacing:-.02em;margin:18px 0 12px}
+.process-step p{color:#43534f;line-height:1.66;margin:0 0 22px}
+.process-step-when{margin-top:auto;font-family:var(--font-mono),monospace;font-size:11.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#0b4d3a}
+.mockup-two-col{margin-top:72px}
+.mockup-cta-band{margin-top:72px}
+@media(max-width:1020px){.process-steps{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){.industry-card-grid{grid-template-columns:1fr}.mockup-main{padding:44px 0 76px}.mockup-two-col{margin-top:56px}.mockup-cta-band{margin-top:56px}}
+@media(max-width:560px){.process-steps{grid-template-columns:1fr}}
+.industries-overview-page,.process-page{overflow-x:clip}
+.mockup-two-col .about-aside{position:relative}
+@media(max-width:1020px){.mockup-two-col .about-aside{position:relative}}
