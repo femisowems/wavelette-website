@@ -24,10 +24,10 @@ const menus: Record<string,{items:Item[];overview:[string,string];featureTitle:R
     featureTitle:<>Documented <em>to defend.</em></>,
     featureText:"Every design decision recorded as it’s made — so reviewers, finance, and your own engineers can all sign the same page."},
   Insights:{items:[
-      {label:"Blog — Notes from the field",href:"/blog",desc:"Short, specific notes for the person defending the decision."},
+      {label:"Blog",href:"/blog",desc:"Short, specific notes for the person defending the decision."},
       {label:"Upcoming shows & events",href:"/events",desc:"Talks, panels & community sessions — sample listings."},
       {label:"FAQ",href:"/faq",desc:"Straight answers, before the call."}],
-    overview:["Blog — Notes from the field →","/blog"],
+    overview:["Blog →","/blog"],
     featureTitle:<>“HIPAA certified” <em>is not a thing.</em></>,
     featureText:"The five questions that separate HIPAA-aligned architecture from marketing copy."},
 };
