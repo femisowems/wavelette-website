@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Public_Sans } from "next/font/google";
+import { Newsreader, Public_Sans, IBM_Plex_Mono } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { StickyCta } from "@/components/ui";
 import "./globals.css";
-const serif = Fraunces({ subsets:["latin"], variable:"--font-serif", display:"swap" });
+const serif = Newsreader({ subsets:["latin"], variable:"--font-serif", display:"swap", style:["normal","italic"] });
+const mono = IBM_Plex_Mono({ subsets:["latin"], weight:["500","600"], variable:"--font-mono", display:"swap" });
 const sans = Public_Sans({ subsets:["latin"], variable:"--font-sans", display:"swap" });
 export const viewport: Viewport = { width:"device-width", initialScale:1, viewportFit:"cover", themeColor:"#052e23" };
 export const metadata: Metadata = {
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
   icons:{ icon:"/favicon.svg", apple:"/favicon.svg" },
 };
 export default function RootLayout({children}:{children:React.ReactNode}){
-  return (<html lang="en" className={`${serif.variable} ${sans.variable}`}><body id="top">
+  return (<html lang="en" className={`${serif.variable} ${sans.variable} ${mono.variable}`}><body id="top">
     <a className="skip" href="#main">Skip to content</a>
     <Header/><main id="main">{children}</main><Footer/><StickyCta/>
   </body></html>);
