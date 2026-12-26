@@ -34,7 +34,7 @@ export default function Home(){
   return (<>
     <section className="hero"><div className="wrap">
       <p className="eyebrow">A cloud consultancy for health, research &amp; regulated teams</p>
-      <h1>Serious infrastructure, <em>explained in plain English.</em></h1>
+      <h1>Serious<br/>infrastructure,<br/><em>explained in<br/>plain English.</em></h1>
       <p className="lede">Your platform has to satisfy three audiences at once: the engineers who run it, the finance team who pays for it, and the reviewers who can shut it down. Wavelette builds cloud systems all three can sign.</p>
       <div className="hero-ctas"><Link href="#book" className="btn btn-dark btn-lg">Book an introductory call →</Link><Link href="#industries" className="btn btn-outline btn-lg">See who we help</Link></div>
       <p className="hero-micro">30 minutes · No pitch deck · You leave with a point of view, booked or not</p>

@@ -330,3 +330,21 @@ input:focus,textarea:focus,select:focus{outline:3px solid rgba(21,237,163,.55);b
   .qualify>.btn,.qualify>.form-ok{margin-top:auto;align-self:flex-start}
   .calendly>.btn,.calendly>.form-ok{margin-top:auto;align-self:flex-start}
 }
+/* Hero mockup sync */
+body{background:linear-gradient(180deg,#e7f7ec 0,#f3f8ec 340px,var(--paper) 720px)}
+.hero{padding:72px 0 10px;background:
+  radial-gradient(circle,rgba(11,77,58,.13) 1.2px,transparent 1.3px) 0 0/26px 26px,
+  radial-gradient(1000px 480px at 50% -120px,rgba(21,237,163,.34),transparent 68%);
+  -webkit-mask-image:linear-gradient(180deg,#000 82%,transparent);mask-image:linear-gradient(180deg,#000 82%,transparent)}
+.hero h1{font-size:clamp(3rem,7.2vw,5.6rem);line-height:1.02;letter-spacing:-.025em}
+.hero .eyebrow{letter-spacing:.22em;font-size:.82rem}
+.hero .lede{max-width:38em;font-size:1.28rem;line-height:1.65;margin-top:30px}
+.header-inner{padding:18px 28px;max-width:1320px}
+.logo-link img{width:205px}
+.main-nav{gap:10px}
+.main-nav button,.nav-plain{font-size:1.06rem;padding:12px 18px}
+.header-cta{padding:16px 30px;font-size:1.05rem}
+.page-hero{background:
+  radial-gradient(circle,rgba(11,77,58,.11) 1.2px,transparent 1.3px) 0 0/26px 26px,
+  radial-gradient(860px 380px at 18% -80px,rgba(21,237,163,.26),transparent 68%)}
+@media(max-width:640px){.hero{padding-top:44px}.hero h1{font-size:clamp(2.7rem,13vw,3.6rem)}.logo-link img{width:168px}}
