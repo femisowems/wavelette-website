@@ -7,7 +7,7 @@ import "./globals.css";
 const serif = Newsreader({ subsets:["latin"], variable:"--font-serif", display:"swap", style:["normal","italic"] });
 const mono = IBM_Plex_Mono({ subsets:["latin"], weight:["500","600"], variable:"--font-mono", display:"swap" });
 const sans = Public_Sans({ subsets:["latin"], variable:"--font-sans", display:"swap" });
-export const viewport: Viewport = { width:"device-width", initialScale:1, viewportFit:"cover", themeColor:"#052e23" };
+export const viewport: Viewport = { width:"device-width", initialScale:1, viewportFit:"cover", themeColor:"#f7f2e9", colorScheme:"light" };
 export const metadata: Metadata = {
   title: { default:"Wavelette — Cloud consultancy for health, research & regulated teams", template:"%s · Wavelette" },
   description:"Serious infrastructure, plain English. Cloud architecture, data pipelines, FinOps, reliability and AI integrations — documented to defend. Concept by StarterDev.",
