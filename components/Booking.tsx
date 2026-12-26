@@ -54,7 +54,7 @@ export default function Booking(){
       {sent ? <p className="form-ok" role="status">✓ Thanks — that’s enough to reply properly. Concept mockup: nothing was sent. Now pick a time on the calendar →</p>
         : <button className="btn btn-mint btn-lg" type="submit">Request my reply →</button>}
       <p className="reassure">🔒 Read-only access first · NDA on request · No lock-in</p>
-      <p className="reassure">Prefer not to use a form? hello@wavelette.io (placeholder) · <a href="https://www.linkedin.com/company/wavelette/" target="_blank" rel="noreferrer">LinkedIn</a></p>
+      <p className="reassure">Prefer not to use a form? <a href="mailto:hello@wavelette.io">hello@wavelette.io</a> (placeholder) · <a href="https://www.linkedin.com/company/wavelette/" target="_blank" rel="noreferrer">LinkedIn</a></p>
     </form>
     <section className="calendly card" id="calendly" aria-label="Calendly booking mock">
       <p className="eyebrow">Calendly embed — mock</p><h2>Pick a time that suits you</h2>

@@ -14,5 +14,5 @@ export default async function Page({params}:{params:Promise<{slug:string}>}){
  <p><Link href="/contact" className="btn btn-mint">Talk through your version →</Link></p></article>
  </div></div></section>
  <section className="section alt"><div className="wrap"><p className="eyebrow">Keep reading</p><h2>Related notes</h2><div className="grid3">
- {related.map(r=><article key={r.slug} className="card post-card"><p className="eyebrow">{r.category}</p><h3><Link href={`/blog/${r.slug}`}>{r.title}</Link></h3><Link className="text-link" href={`/blog/${r.slug}`}>Read →</Link></article>)}
+ {related.map(r=><Link key={r.slug} href={`/blog/${r.slug}`} className={`card post-card${r.status==="Scheduled"?" scheduled":""}`}>{r.status==="Scheduled" && <span className="sched-badge">Scheduled · {r.date}</span>}<p className="p-meta"><span>{r.category}</span><span aria-hidden>·</span><span>{r.date}</span><span aria-hidden>·</span><span>{r.read} read</span></p><h3>{r.title}</h3><p className="post-excerpt">{r.excerpt}</p><span className="card-go">{r.status==="Scheduled"?"Preview the note":"Read the note"} <span aria-hidden>→</span></span></Link>)}
  </div></div></section></>);}
