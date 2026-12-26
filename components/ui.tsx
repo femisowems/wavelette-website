@@ -26,9 +26,14 @@ export function FaqList({items}:{items:{q:string;a:string;group?:string}[]}){
     </div>))}</div>;
 }
 export function StickyCta(){
-  const [show,setShow]=useState(false);
-  useEffect(()=>{ const f=()=>setShow(scrollY>640); f(); addEventListener("scroll",f,{passive:true}); return ()=>removeEventListener("scroll",f); },[]);
-  return show ? <a href="/contact" className="sticky-cta">Book a call →</a> : null;
+  const [show,setShow]=useState(false); const [footerSeen,setFooterSeen]=useState(false);
+  useEffect(()=>{ const f=()=>setShow(scrollY>640); f(); addEventListener("scroll",f,{passive:true});
+    const foot=document.querySelector(".site-footer");
+    const io=foot?new IntersectionObserver(es=>es.forEach(e=>setFooterSeen(e.isIntersecting)),{rootMargin:"0px 0px -40px 0px"}):null;
+    if(foot&&io) io.observe(foot);
+    return ()=>{removeEventListener("scroll",f); io?.disconnect();}; },[]);
+  const onContact=typeof location!=="undefined"&&location.pathname==="/contact";
+  return show&&!footerSeen&&!onContact ? <a href="/contact" className="sticky-cta">Book a call →</a> : null;
 }
 export function PipelineStrip(){
   return (<svg className="pipeline" viewBox="0 0 1200 90" role="img" aria-label="Animated pipeline diagram: ingest, transform, store, serve, observe" preserveAspectRatio="none">

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Fraunces, Public_Sans } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -6,6 +6,7 @@ import { StickyCta } from "@/components/ui";
 import "./globals.css";
 const serif = Fraunces({ subsets:["latin"], variable:"--font-serif", display:"swap" });
 const sans = Public_Sans({ subsets:["latin"], variable:"--font-sans", display:"swap" });
+export const viewport: Viewport = { width:"device-width", initialScale:1, viewportFit:"cover", themeColor:"#052e23" };
 export const metadata: Metadata = {
   title: { default:"Wavelette — Cloud consultancy for health, research & regulated teams", template:"%s · Wavelette" },
   description:"Serious infrastructure, plain English. Cloud architecture, data pipelines, FinOps, reliability and AI integrations — documented to defend. Concept by StarterDev.",

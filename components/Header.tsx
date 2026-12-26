@@ -62,9 +62,9 @@ export default function Header(){
           </div>))}
       </nav>
       <Link href="/contact" className="btn btn-dark header-cta">Book a call <span aria-hidden>→</span></Link>
-      <button className="burger" aria-expanded={mobile} aria-label="Menu" onClick={()=>setMobile(!mobile)}>{mobile?"✕":"☰"}</button>
+      <button className="burger" aria-expanded={mobile} aria-controls="mobile-nav" aria-label={mobile?"Close menu":"Open menu"} onClick={()=>setMobile(!mobile)}>{mobile?"✕":"☰"}</button>
     </div>
-    {mobile && <nav className="mobile-nav" aria-label="Mobile">
+    {mobile && <nav className="mobile-nav" id="mobile-nav" aria-label="Mobile">
       {order.map(([label,href])=> href
         ? <Link key={label} href={href} className="mobile-plain">{label}</Link>
         : <details key={label}><summary>{label}</summary>{menus[label].items.map(m=><Link key={m.href} href={m.href}>{m.label}</Link>)}

@@ -45,7 +45,7 @@ export default function Booking(){
       <fieldset><legend>What do you need?</legend><div className="chips">{needs.map(n=><button type="button" key={n} aria-pressed={need===n} className={need===n?"chip on":"chip"} onClick={()=>setNeed(n)}>{n}</button>)}</div></fieldset>
       <fieldset><legend>Timeline</legend><div className="chips">{timelines.map(t=><button type="button" key={t} aria-pressed={timeline===t} className={timeline===t?"chip on":"chip"} onClick={()=>setTimeline(t)}>{t}</button>)}</div></fieldset>
       <div className="field-row">
-        <label>Work email<input value={email} onChange={e=>setEmail(e.target.value)} type="email" autoComplete="email" placeholder="you@company.com"/></label>
+        <label>Work email<input value={email} onChange={e=>setEmail(e.target.value)} type="email" inputMode="email" autoComplete="email" autoCapitalize="none" spellCheck={false} placeholder="you@company.com"/></label>
       </div>
       <label>Anything we should know? <span className="hint">(optional)</span><textarea value={msg} onChange={e=>setMsg(e.target.value)} rows={3} placeholder="Audit, migration, bill shock, AI pilot…"/></label>
       {err && <p className="form-err" role="alert">{err}</p>}
@@ -76,6 +76,12 @@ export default function Booking(){
           <button key={i} disabled={!c.avail} aria-pressed={day===days.indexOf(c)} aria-label={c.label+(c.avail?"":" unavailable")}
             className={day===days.indexOf(c)?"cal-day on":"cal-day"}
             onClick={()=>{setDay(days.indexOf(c));setSlot("");setHeld(false);}}>{c.num}</button>)}
+      </div>
+      <div className="cal-days-mobile" role="group" aria-label="Choose an available day">
+        {days.filter(d=>d.avail).map(d=>{ const i=days.indexOf(d); return (
+          <button key={d.label} aria-pressed={day===i} aria-label={d.label}
+            className={day===i?"day on":"day"}
+            onClick={()=>{setDay(i);setSlot("");setHeld(false);}}>{d.label.split(",")[0]} {d.num}<span>{cal.title.split(" ")[0]}</span></button>); })}
       </div>
       {day!==null && <div className="chips" aria-label="Times">{times.map(t=><button key={t} aria-pressed={slot===t} className={slot===t?"chip on":"chip"} onClick={()=>setSlot(t)}>{t}</button>)}</div>}
       {held ? <div className="form-ok" role="status"><strong>Time held (mock).</strong><br/>{type} · {day!==null?days[day].label:""} · {slot} ({tz})<br/>
