@@ -50,7 +50,9 @@ export default function Footer(){
       </section>
     </div>
     <div className="footer-centred wrap">
-      <img src="/wavelette-logo-mint.svg" alt="Wavelette" width={230} height={55}/>
+      <Link className="footer-logo-link" href="/" aria-label="Wavelette home">
+        <img src="/wavelette-logo-mint.svg" alt="" width={230} height={55}/>
+      </Link>
       <p className="footer-tagline">Serious infrastructure, <em>plain English.</em></p>
       <nav className="footer-essential centred" aria-label="Footer">
         <Link href="/services">Services</Link><Link href="/industries">Industries</Link>
@@ -61,11 +63,11 @@ export default function Footer(){
       <p className="footer-contact centred">
         <span><a href="mailto:hello@wavelette.io">hello@wavelette.io</a> <small>(placeholder)</small></span>
         <a href="https://www.linkedin.com/company/wavelette/" target="_blank" rel="noreferrer">LinkedIn</a>
-        <span>Calendly <small>(to confirm)</small></span>
+        <span><Link href="/contact#book" aria-label="Calendly booking placeholder — go to the booking section">Calendly</Link> <small>(to confirm)</small></span>
       </p>
     </div>
     <div className="footer-bar wrap">
-      <span>© {new Date().getFullYear()} Wavelette · Concept by StarterDev — not the live site</span>
+      <span>© {new Date().getFullYear()} Wavelette · Editorial concept by StarterDev — not the live site</span>
       <span className="footer-legal"><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><a className="back-top" href="#top">Back to top ↑</a></span>
     </div>
   </footer>);
