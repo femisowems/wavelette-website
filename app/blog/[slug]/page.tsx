@@ -8,7 +8,7 @@ export default async function Page({params}:{params:Promise<{slug:string}>}){
  <section className="page-hero"><div className="wrap"><nav className="breadcrumbs"><Link href="/">Home</Link> / <Link href="/blog">Insights</Link> / {p.category}</nav>
  <p className="eyebrow">{p.category} · {p.read} · {p.date}{p.status==="Scheduled"?" · Scheduled — coming soon (preview)":""}</p><h1 style={{maxWidth:"18em"}}>{p.title}</h1>
  <p className="lede">{p.excerpt}</p><p className="author-row"><span className="avatar" aria-hidden>MF</span><span><strong>Marissa Fisher</strong><br/>Founder &amp; Cloud Architect, Wavelette · Sample article for this concept</span></p></div></section>
- <section className="section"><div className="wrap"><div className="grid2" style={{gridTemplateColumns:"1fr 2fr",alignItems:"start"}}>
+ <section className="section"><div className="wrap"><div className="article-layout">
  <aside className="toc"><h3>On this page</h3><ol>{p.headings.map((h,i)=><li key={h}><a href={`#s${i}`}>{h}</a></li>)}</ol></aside>
  <article className="article">{p.body.map((para,i)=><div key={i} id={`s${i}`}><h2>{p.headings[i]}</h2><p>{para}</p></div>)}<blockquote className="article-quote">Serious infrastructure, plain English — documented to defend.</blockquote><p><Link className="text-link" href="/blog">← All notes from the field</Link></p>
  <p><Link href="/contact" className="btn btn-mint">Talk through your version →</Link></p></article>

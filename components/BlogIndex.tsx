@@ -9,7 +9,7 @@ export default function BlogIndex(){
   return (<>
     <div className="blog-tools">
       <div className="chips" role="group" aria-label="Category">{cats.map(c=><button key={c} aria-pressed={cat===c} className={cat===c?"chip on":"chip"} onClick={()=>setCat(c)}>{c}</button>)}</div>
-      <label className="search">Search<input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search notes…"/></label>
+      <label className="search">Search<input type="search" inputMode="search" autoComplete="off" value={q} onChange={e=>setQ(e.target.value)} placeholder="Search notes…"/></label>
     </div>
     {list.length===0 ? <p>No notes match that yet. Try another category — or ask us the question directly on a call.</p> :
     <div className="grid3">{list.map(p=><article key={p.slug} className="card post-card">

@@ -19,7 +19,7 @@ export default function Footer(){
             <form onSubmit={e=>{e.preventDefault(); if(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){setDone(true);setErr("");} else setErr("Enter a valid work email.");}} noValidate>
               <label htmlFor="nl-email">Email for The Wavelette Brief</label>
               <div className="nl-row">
-                <input id="nl-email" type="email" placeholder="you@company.com" value={email} onChange={e=>setEmail(e.target.value)}/>
+                <input id="nl-email" type="email" inputMode="email" autoComplete="email" autoCapitalize="none" spellCheck={false} placeholder="you@company.com" value={email} onChange={e=>setEmail(e.target.value)}/>
                 <button className="btn btn-dark" type="submit">Subscribe</button>
               </div>
               {err && <p className="form-err" role="alert">{err}</p>}
