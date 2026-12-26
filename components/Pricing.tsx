@@ -15,8 +15,8 @@ export default function Pricing(){
           <p className="eyebrow">{e.eyebrow}</p>
           <h3>{e.name}</h3>
           <p className="price-desc">{e.desc}</p>
-          <ul className="check-list inline">{e.features.map(f=><li key={f}>{f}</li>)}</ul>
         </div>
+        <ul className="check-list price-checks">{e.features.map(f=><li key={f}>{f}</li>)}</ul>
         <div className="price-row-side">
           <div className="price">from $<CountUp to={e.amount}/>{e.suffix}*</div>
           <Link href="/contact" className={`btn ${e.featured?"btn-dark":"btn-outline"}`}>{e.cta}{e.featured?" →":""}</Link>
