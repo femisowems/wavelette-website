@@ -37,9 +37,9 @@ export function StickyCta(){
 }
 export function DarkCta({title="Serious infrastructure, plain English.",text="Tell us the shape of the problem. You\u2019ll get an honest read on fit and the next step we\u2019d recommend \u2014 within 1 business day."}:{title?:string;text?:string}){
   return (<section className="section dark dark-cta"><div className="wrap dark-cta-inner">
-    <div><p className="eyebrow">Start with The Review \u00b7 Sample pricing</p><h2>{title}</h2><p className="dark-cta-text">{text}</p></div>
-    <div className="dark-cta-action"><a href="/contact" className="btn btn-mint btn-lg">Book a call \u2192</a>
-    <p className="hint">30 minutes \u00b7 No pitch deck \u00b7 Read-only access first</p></div>
+    <div><p className="eyebrow">Start with The Review · Sample pricing</p><h2>{title}</h2><p className="dark-cta-text">{text}</p></div>
+    <div className="dark-cta-action"><a href="/contact" className="btn btn-mint btn-lg">Book a call →</a>
+    <p className="hint">30 minutes · No pitch deck · Read-only access first</p></div>
   </div></section>);
 }
 export function PipelineStrip(){

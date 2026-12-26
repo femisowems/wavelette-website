@@ -16,8 +16,11 @@ const menus: Record<string,{items:Item[];overview:[string,string];featureTitle:R
     overview:["All nine disciplines →","/services"],
     featureTitle:<>The Review, <em>from $1,500*</em></>,
     featureText:"A read-only audit of architecture, cost, and reliability — written findings, ranked. Credited toward any build that follows."},
-  Industries:{items:industries.map(i=>({label:i.name,href:`/industries/${i.slug}`,desc:i.short})),
-    overview:["All industries →","/industries"],
+  Industries:{items:[
+      {label:"Health & clinical teams",href:"/industries/health",desc:"HIPAA-aligned architecture for teams handling sensitive data."},
+      {label:"Research & genomics",href:"/industries/research",desc:"Compute and data platforms for research that can't wait."},
+      {label:"Regulated & enterprise-bound",href:"/industries/regulated",desc:"Defensible systems for audit-heavy environments."}],
+    overview:["Industries overview →","/industries"],
     featureTitle:<>Documented <em>to defend.</em></>,
     featureText:"Every design decision recorded as it’s made — so reviewers, finance, and your own engineers can all sign the same page."},
   Insights:{items:[
@@ -54,10 +57,10 @@ export default function Header(){
           : (<div key={label} className="nav-item" onMouseEnter={()=>openMenu(label)} onMouseLeave={scheduleClose} onFocus={()=>openMenu(label)} onBlur={scheduleClose}>
             <button aria-expanded={open===label} aria-haspopup="true" onClick={()=>{cancelClose(); setOpen(open===label?null:label);}}
               className={`${isActive(label,null)?"active":""}${open===label?" open":""}`}>{label} <span aria-hidden className="caret">▾</span></button>
-            {open===label && <div className="mega" role="menu" onMouseEnter={cancelClose} onMouseLeave={scheduleClose}>
+            {open===label && <div className={`mega mega-${label.toLowerCase()}`} role="menu" onMouseEnter={cancelClose} onMouseLeave={scheduleClose}>
               <div><p className="mega-heading">{label}</p><div className="mega-links">{menus[label].items.map(m=><Link key={m.href} href={m.href} role="menuitem"><strong>{m.label}</strong><span>{m.desc}</span></Link>)}
                 <Link className="mega-overview" href={menus[label].overview[1]} role="menuitem">{menus[label].overview[0]}</Link></div></div>
-              <div className="mega-feature"><p className="eyebrow">{label==="Services"?"Start here · Sample":label==="Industries"?"The standard":"Featured note"}</p><h3>{menus[label].featureTitle}</h3><p>{menus[label].featureText}</p><Link className="btn btn-mint" href={label==="Services"?"/engagements":label==="Industries"?"/process":"/blog/hipaa-certified-is-not-a-thing"}>{label==="Services"?"See engagements →":label==="Industries"?"How we work →":"Read the note →"}</Link></div>
+              <div className="mega-feature"><svg className="mega-waves" viewBox="0 0 250 120" aria-hidden="true"><path d="M0,60 C60,20 120,100 250,40"/><path d="M0,90 C70,50 140,120 250,70"/></svg><p className="eyebrow mega-pill">{label==="Services"?"Start here · Sample":label==="Industries"?"The standard":"Featured note"}</p><h3>{menus[label].featureTitle}</h3><p>{menus[label].featureText}</p><Link className="btn btn-mint" href={label==="Services"?"/engagements":label==="Industries"?"/process":"/blog/hipaa-certified-is-not-a-thing"}>{label==="Services"?"See engagements →":label==="Industries"?"How we work →":"Read the note →"}</Link></div>
             </div>}
           </div>))}
       </nav>
