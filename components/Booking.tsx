@@ -44,8 +44,8 @@ export default function Booking(){
     <form className="qualify card" onSubmit={submit} noValidate>
       <p className="eyebrow">Qualify · 2 minutes</p><h2>Start a conversation</h2><p className="hint">Tell us the shape of the problem. You’ll get a reply with an honest read on fit and the next step we’d recommend — no generic sales sequence.</p><p><span className="badge">● Replies within 1 business day</span></p>
       <ol className="steps" aria-label="Progress">{["Problem","Timeline","Contact"].map((s,i)=><li key={s} className={step===i+1?"on":step>i+1?"done":""}>{i+1} {s}</li>)}</ol>
-      <fieldset><legend>What do you need?</legend><div className="chips">{needs.map(n=><button type="button" key={n} aria-pressed={need===n} className={need===n?"chip on":"chip"} onClick={()=>setNeed(n)}>{n}</button>)}</div></fieldset>
-      <fieldset><legend>Timeline</legend><div className="chips">{timelines.map(t=><button type="button" key={t} aria-pressed={timeline===t} className={timeline===t?"chip on":"chip"} onClick={()=>setTimeline(t)}>{t}</button>)}</div></fieldset>
+      <fieldset><legend>What do you need?</legend><div className="chips chips-needs">{needs.map(n=><button type="button" key={n} aria-pressed={need===n} className={need===n?"chip on":"chip"} onClick={()=>setNeed(n)}>{n}</button>)}</div></fieldset>
+      <fieldset><legend>Timeline</legend><div className="chips chips-timeline">{timelines.map(t=><button type="button" key={t} aria-pressed={timeline===t} className={timeline===t?"chip on":"chip"} onClick={()=>setTimeline(t)}>{t}</button>)}</div></fieldset>
       <div className="field-row">
         <label>Work email<input value={email} onChange={e=>setEmail(e.target.value)} type="email" inputMode="email" autoComplete="email" autoCapitalize="none" spellCheck={false} placeholder="you@company.com"/></label>
       </div>
@@ -59,7 +59,7 @@ export default function Booking(){
     <section className="calendly card" id="calendly" aria-label="Calendly booking mock">
       <p className="eyebrow">Calendly embed — mock</p><h2>Pick a time that suits you</h2>
       <p className="hint">Connect the real Calendly account to go live. Placeholder: calendly.com/wavelette (to confirm) — nothing here books anything.</p>
-      <div className="chips" role="group" aria-label="Meeting type">{["Discovery call","Audit readout"].map(t=><button key={t} aria-pressed={type===t} className={type===t?"chip on":"chip"} onClick={()=>setType(t)}>{t}</button>)}</div>
+      <div className="chips chips-type" role="group" aria-label="Meeting type">{["Discovery call","Audit readout"].map(t=><button key={t} aria-pressed={type===t} className={type===t?"chip on":"chip"} onClick={()=>setType(t)}>{t}</button>)}</div>
       <div className="tz-field" ref={tzRef}>
         <span id="tz-label">Timezone</span>
         <button type="button" className="tz-button" aria-haspopup="listbox" aria-expanded={tzOpen} aria-labelledby="tz-label tz-value" onClick={()=>setTzOpen(!tzOpen)}>
@@ -90,7 +90,7 @@ export default function Booking(){
             className={day===i?"day on":"day"}
             onClick={()=>{setDay(i);setSlot("");setHeld(false);}}>{d.label.split(",")[0]} {d.num}<span>{cal.title.split(" ")[0]}</span></button>); })}
       </div>
-      {day!==null && <div className="chips" aria-label="Times">{slotSets[days[day].num%3].map(t=><button key={t} aria-pressed={slot===t} className={slot===t?"chip on":"chip"} onClick={()=>setSlot(t)}>{t}</button>)}</div>}
+      {day!==null && <div className="chips chips-times" aria-label="Times">{slotSets[days[day].num%3].map(t=><button key={t} aria-pressed={slot===t} className={slot===t?"chip on":"chip"} onClick={()=>setSlot(t)}>{t}</button>)}</div>}
       {held ? <div className="form-ok" role="status"><strong>Time held (mock).</strong><br/>{type} · {day!==null?days[day].label:""} · {slot} ({tz})<br/>
         <button className="btn btn-outline" onClick={ics}>Download .ics</button>{" "}
         <button className="btn btn-outline" onClick={()=>navigator.clipboard?.writeText(`Wavelette ${type} — ${day!==null?days[day].label:""} ${slot} ${tz} (mock)`)}>Copy details</button></div>
