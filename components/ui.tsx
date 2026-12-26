@@ -35,6 +35,13 @@ export function StickyCta(){
   const onContact=typeof location!=="undefined"&&location.pathname==="/contact";
   return show&&!footerSeen&&!onContact ? <a href="/contact" className="sticky-cta">Book a call →</a> : null;
 }
+export function DarkCta({title="Serious infrastructure, plain English.",text="Tell us the shape of the problem. You\u2019ll get an honest read on fit and the next step we\u2019d recommend \u2014 within 1 business day."}:{title?:string;text?:string}){
+  return (<section className="section dark dark-cta"><div className="wrap dark-cta-inner">
+    <div><p className="eyebrow">Start with The Review \u00b7 Sample pricing</p><h2>{title}</h2><p className="dark-cta-text">{text}</p></div>
+    <div className="dark-cta-action"><a href="/contact" className="btn btn-mint btn-lg">Book a call \u2192</a>
+    <p className="hint">30 minutes \u00b7 No pitch deck \u00b7 Read-only access first</p></div>
+  </div></section>);
+}
 export function PipelineStrip(){
   return (<svg className="pipeline" viewBox="0 0 1200 90" role="img" aria-label="Animated pipeline diagram: ingest, transform, store, serve, observe" preserveAspectRatio="none">
     <path d="M0,45 C200,10 350,80 600,45 S1000,10 1200,45" className="pipe-line"/>

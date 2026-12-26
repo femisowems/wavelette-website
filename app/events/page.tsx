@@ -1,4 +1,5 @@
 import Link from "next/link"; import {events,pastTalks} from "@/lib/data";
+import {DarkCta} from "@/components/ui";
 export const metadata={title:"Upcoming Shows & Events"};
 export default function Page(){return(<>
 <section className="page-hero"><div className="wrap"><nav className="breadcrumbs"><Link href="/">Home</Link> / Events</nav>
@@ -9,4 +10,4 @@ export default function Page(){return(<>
 </div><p className="eyebrow" style={{marginTop:48}}>Past talks · Sample formats</p><h2>Previously on stage</h2>
 {pastTalks.map(t=><div key={t.title} className="card"><h3>{t.title}</h3><p>{t.detail}</p></div>)}
 <div className="card" style={{marginTop:22}}><h3>Invite Wavelette to speak</h3><p>Cloud architecture for sensitive data, pipeline correctness, FinOps in plain English, and AI with guardrails.</p><Link href="/contact" className="btn btn-mint">Invite to speak →</Link></div>
-</div></section></>);}
+</div></section><DarkCta/></>);}

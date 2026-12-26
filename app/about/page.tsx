@@ -1,5 +1,5 @@
 import Link from "next/link";
-import {CountUp} from "@/components/ui";
+import {CountUp,DarkCta} from "@/components/ui";
 export const metadata={title:"About"};
 export default function Page(){return(<>
 <section className="page-hero"><div className="wrap"><nav className="breadcrumbs"><Link href="/">Home</Link> / About</nav>
@@ -12,4 +12,4 @@ export default function Page(){return(<>
 <div><div className="big"><CountUp to={10} suffix="+"/></div><p>years senior cloud &amp; data engineering</p></div>
 <div><div className="big"><CountUp to={9}/></div><p>disciplines, one accountable roof</p></div>
 <div><div className="big"><CountUp to={100} suffix="%"/></div><p>in your cloud — code, docs &amp; runbooks handed over</p></div>
-<div><div className="big"><CountUp to={0}/></div><p>black boxes</p></div></div></div></section></>);}
+<div><div className="big"><CountUp to={0}/></div><p>black boxes</p></div></div></div></section><DarkCta/></>);}
