@@ -878,3 +878,28 @@ body:has(.about-page){background:var(--paper)}
 .eng-note{margin-top:26px}
 .eng-main{padding-bottom:100px}
 @media(max-width:980px){.eng-cards{grid-template-columns:1fr}.eng-main{padding-bottom:76px}}
+
+/* Service detail mockup template */
+.service-quote{font-family:var(--font-serif),Georgia,serif;font-size:clamp(24px,3vw,34px);font-weight:500;line-height:1.25;letter-spacing:-.02em;color:#0b4d3a;border-left:4px solid var(--mint);margin:44px 0;padding:6px 0 6px 26px}
+.service-related-grid{grid-template-columns:repeat(3,1fr)}
+.service-overview-grid{grid-template-columns:repeat(3,1fr)}
+.service-overview-grid .reveal{display:flex}
+.service-card{width:100%}
+.services-page .eng-cards-section{padding-bottom:100px}
+@media(max-width:980px){.service-related-grid,.service-overview-grid{grid-template-columns:1fr}.services-page .eng-cards-section{padding-bottom:76px}}
+
+/* Sitewide mockup parity: inner heroes + rounded dark CTA */
+.page-hero{padding:52px 0 8px;background:transparent}
+.page-hero .breadcrumbs{font-family:var(--font-mono),monospace;text-transform:uppercase;letter-spacing:.14em;font-size:11.5px;font-weight:600;color:#43534f;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.page-hero .breadcrumbs a{text-decoration:none;color:#0b4d3a}
+.page-hero .eyebrow{margin-top:30px}
+.page-hero h1{font-size:clamp(42px,6.2vw,74px);font-weight:500;line-height:1.02;letter-spacing:-.03em;max-width:1000px;margin:24px 0 20px;text-wrap:balance}
+.page-hero h1 em{color:#0b6b4f}
+.page-hero .lede{font-size:clamp(17px,1.6vw,20px);line-height:1.62;color:#33514a;max-width:780px;margin:0}
+.section{padding:56px 0 88px}
+.section .btn-mint{background:#0b4d3a;color:#fff}
+.section .btn-mint:hover{background:#083d2f}
+.dark-cta{width:min(1260px,calc(100% - 48px));margin:0 auto 96px;border-radius:28px;padding:52px 56px;background:linear-gradient(150deg,#083d2f,#03211a);box-shadow:0 24px 60px -18px rgba(7,59,45,.3)}
+.dark-cta .btn-mint{background:var(--mint);color:#052e23}
+.dark-cta h2 em{color:var(--mint)}
+@media(max-width:760px){.page-hero{padding-top:38px}.section{padding:44px 0 72px}.dark-cta{width:calc(100% - 36px);padding:36px 26px;margin-bottom:76px}}
