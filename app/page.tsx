@@ -92,9 +92,10 @@ export default function Home(){
 
     <section className="section alt"><div className="wrap">
       <p className="eyebrow">Process</p><h2>A calm way to do <em>hard infrastructure.</em></h2>
-      <div className="timeline" style={{marginTop:32}}>
-        {steps.map(([n,t,when,d],i)=><Reveal key={n} delay={i*90}><div className="card step-card">
-          <div className="num">{n}</div><h3>{t}</h3><p className="eyebrow">{when}</p><p>{d}</p></div></Reveal>)}
+      <div className="timeline home-timeline">
+        {steps.map(([n,t,when,d],i)=><Reveal key={n} delay={i*90}><article className="home-step">
+          <span className="home-step-dot" aria-hidden></span>
+          <span className="process-step-num">{n}</span><h3>{t}</h3><p>{d}</p><span className="process-step-when">{when}</span></article></Reveal>)}
       </div>
     </div></section>
 
