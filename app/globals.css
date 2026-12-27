@@ -1022,3 +1022,28 @@ html{background:#f7f2e9;color-scheme:light only}
   .footer-contact.centred>span{justify-content:center;white-space:nowrap}
   .footer-essential.centred{justify-content:center}
 }
+
+/* ===== Mobile overflow: class-wide fix =====
+   Root cause: .about-aside went position:static on mobile, so its absolute
+   wave SVG anchored to the page top and extended 60px past the right edge
+   (waves behind the burger, content cut on the left on Android).
+   Aside is now always positioned; decor stays clipped inside its card. */
+.about-aside{position:relative;overflow:hidden}
+@media(min-width:1021px){.about-aside{position:sticky;top:24px}}
+.about-aside-waves,.about-cta-waves,.mega-waves{max-width:85%}
+img,svg{max-width:100%}
+:where(.grid2,.grid3,.timeline,.stats,.about-two-col,.article-layout,.booking-grid,.faq-layout,.industry-other-grid,.industry-card-grid,.eng-cards,.process-steps,.cta-cream-grid,.cta-cream-book,.footer-band)>*{min-width:0}
+.article-layout{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+@media(max-width:980px){.article-layout{grid-template-columns:minmax(0,1fr)}}
+.toc,.article{min-width:0;max-width:100%}
+.breadcrumbs,.eyebrow{overflow-wrap:break-word}
+.skip{left:12px;top:-120px}
+.skip:focus{top:12px}
+html,body{overflow-x:clip;max-width:100%}
+main,.site-header,.site-footer{overflow-x:clip}
+
+/* Newsletter CTA card: fill mobile width, ~12px gutter */
+@media(max-width:760px){
+  .cta-newsletter-wrap{padding-inline:12px}
+  .cta-cream{padding:24px 18px;border-radius:22px}
+}
