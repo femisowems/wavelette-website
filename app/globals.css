@@ -1047,3 +1047,18 @@ main,.site-header,.site-footer{overflow-x:clip}
   .cta-newsletter-wrap{padding-inline:12px}
   .cta-cream{padding:24px 18px;border-radius:22px}
 }
+
+/* ===== Mobile footer tighten (centred B kept) ===== */
+@media(max-width:760px){
+  .footer-centred{padding:44px 18px 24px;gap:12px}
+  .footer-centred img{width:min(205px,62vw)}
+  .footer-centred .footer-tagline{font-size:1.42rem}
+  .footer-essential.centred{display:flex;flex-wrap:wrap;justify-content:center;max-width:350px;gap:0 26px;margin-top:6px}
+  .footer-essential.centred a{min-height:42px;padding:4px 2px;font-size:1rem}
+  .footer-contact.centred{flex-direction:column;align-items:center;gap:0;margin-top:2px;font-size:1rem}
+  .footer-contact.centred>span,.footer-contact.centred>a{min-height:40px;display:inline-flex;align-items:center}
+  .footer-bar{gap:10px;padding:18px 18px calc(34px + env(safe-area-inset-bottom))}
+  .footer-bar>span:first-child{line-height:1.45}
+  .footer-legal{justify-content:center;align-items:center;gap:6px 24px}
+  .footer-legal>a:not(.back-top){min-height:44px}
+}
