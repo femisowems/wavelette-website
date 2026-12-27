@@ -9,9 +9,13 @@ export function Reveal({children,delay=0}:{children:ReactNode;delay?:number}){
   return <div ref={ref} className={`reveal${on?" on":""}`} style={{transitionDelay:`${delay}ms`}}>{children}</div>;
 }
 export function CountUp({to,suffix=""}:{to:number;suffix?:string}){
-  const ref=useRef<HTMLSpanElement>(null); const [v,setV]=useState(0);
-  useEffect(()=>{ const el=ref.current; if(!el) return;
-    if(matchMedia("(prefers-reduced-motion: reduce)").matches){setV(to);return;}
+  // Final value renders first (SSR/no-JS/crawlers/screenshots); counting is
+  // enhancement only, and only for elements starting below the fold.
+  const ref=useRef<HTMLSpanElement>(null); const [v,setV]=useState(to);
+  useEffect(()=>{ const el=ref.current; if(!el||to===0) return;
+    if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if(el.getBoundingClientRect().top<innerHeight) return;
+    setV(0);
     const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ io.disconnect();
       const t0=performance.now(); const tick=(t:number)=>{ const p=Math.min(1,(t-t0)/1200); setV(Math.round(to*(1-Math.pow(1-p,3)))); if(p<1) requestAnimationFrame(tick); }; requestAnimationFrame(tick);
     }}),{threshold:.4}); io.observe(el); return ()=>io.disconnect(); },[to]);
@@ -33,7 +37,7 @@ export function StickyCta(){
     if(foot&&io) io.observe(foot);
     return ()=>{removeEventListener("scroll",f); io?.disconnect();}; },[]);
   const onContact=typeof location!=="undefined"&&location.pathname==="/contact";
-  return show&&!footerSeen&&!onContact ? <a href="/contact" className="sticky-cta">Book a call →</a> : null;
+  return show&&!footerSeen&&!onContact ? <a href="/contact" className="sticky-cta">Book an intro call →</a> : null;
 }
 export function DarkCta({title="Serious infrastructure, plain English.",text="Tell us the shape of the problem. You\u2019ll get an honest read on fit and the next step we\u2019d recommend \u2014 within 1 business day."}:{title?:string;text?:string}){
   return (<section className="section dark dark-cta"><div className="wrap dark-cta-inner">
